@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RE+Volt Roadside — Mobile EV &amp; Car Battery Rescue (Houston, TX)</title>
+  <style>
+    :root {
+      --bg: #050f0a;
+      --bg-elevated: #0a1a12;
+      --card: #0e2217;
+      --border: #1b3d2a;
+      --text: #f3f8f5;
+      --muted: #9eb5a7;
+      --accent: #22e56c;
+      --accent-dark: #062111;
+      --glow: rgba(34, 229, 108, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 15, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-logo img {
+      height: 44px;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 0 24px var(--glow);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(34, 229, 108, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 68px 0 56px;
+      background: radial-gradient(circle at 75% 25%, rgba(34, 229, 108, 0.14), transparent 55%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--glow);
+      color: var(--accent);
+      border: 1px solid rgba(34, 229, 108, 0.4);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 4.4vw, 50px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .trust-row span::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .hero-img-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    section { padding: 60px 0; }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 640px;
+      margin-bottom: 34px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .price {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 10px 0 8px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 900;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, #0b2416 0%, #07140d 100%);
+      border: 1px solid rgba(34, 229, 108, 0.4);
+      border-radius: 22px;
+      padding: 46px 36px;
+      text-align: center;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 24px;
+      font-size: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.jpg" alt="RE+Volt Charging" />
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Venue Stations</a>
+        <a href="roadside.html" class="active">Roadside EV Rescue</a>
+        <a href="mailto:chargingrevolt@gmail.com?subject=RE%2BVolt%20Roadside%20Dispatch%20Request" class="btn">⚡ Request Roadside Boost</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">Houston Mobile EV &amp; Battery Rescue</div>
+        <h1>Dead EV or Car Battery? <span>We Bring the Charge</span> to You.</h1>
+        <p>
+          Skip the flatbed tow truck. <strong>RE+Volt Roadside</strong> dispatches a heavy-duty mobile EV rescue battery straight to your parking lot, garage, or curbside in Houston — getting you enough range to reach the nearest fast charger in minutes.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:chargingrevolt@gmail.com?subject=RE%2BVolt%20Roadside%20Dispatch%20Request" class="btn">⚡ Request Mobile Rescue</a>
+          <a href="index.html" class="btn btn-outline">← Back to Venue Stations</a>
+        </div>
+        <div class="trust-row">
+          <span>Tesla (NACS) &amp; J1772 Compatible</span>
+          <span>12V Car Jump-Starts Too</span>
+          <span>Flat-Rate Pricing</span>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="images/roadside-ev.jpg" alt="RE+Volt Portable EV Rescue Battery Charging a Car at Night in Houston" />
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="section-eyebrow">Simple Flat-Rate Pricing</div>
+      <h2>No Tow Truck Wait. No Surprise Fees.</h2>
+      <p class="section-sub">Part of the RE+Volt Charging ecosystem — whether your phone dies inside the club or your car dies in the lot, we've got you covered.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Mobile EV Emergency Boost</h3>
+          <div class="price">$99</div>
+          <p>We come directly to your EV and deliver an emergency boost (15–25 miles of range) so you can drive straight to the nearest Supercharger or DC fast charger.</p>
+        </div>
+        <div class="card">
+          <h3>12V Car Battery Jump-Start</h3>
+          <div class="price">$65</div>
+          <p>Fast, safe commercial jump-start for gas cars, trucks, or dead 12V EV auxiliary batteries — ideal for late-night venue lots and parking garages.</p>
+        </div>
+        <div class="card">
+          <h3>Venue &amp; Valet Partner Priority</h3>
+          <div class="price">Priority</div>
+          <p>Partner clubs, bars, gyms, and valet lots get priority late-night dispatch for stranded guests and staff.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-eyebrow">How It Works</div>
+      <h2>Back on the Road in 3 Steps</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Share Your Pin</h3>
+          <p>Send us your Houston location, vehicle model (Tesla/EV or gas), and whether you need an EV boost or 12V jump.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>RE+Volt Rolls Up</h3>
+          <p>We pull up right beside your car — even in tight parking garages or club lots where flatbed tow trucks can't fit.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Plug In &amp; Drive</h3>
+          <p>We deliver your emergency boost, confirm your dash is live, and get you safely back on the road.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-banner">
+        <div class="pill">RE+Volt Houston</div>
+        <h2>Power Everywhere — Your Phone &amp; Your Car</h2>
+        <p>Need a mobile rescue, or want to add RE+Volt phone charging + priority roadside support to your Houston venue?</p>
+        <a href="mailto:chargingrevolt@gmail.com?subject=RE%2BVolt%20Roadside%20Inquiry" class="btn">Email chargingrevolt@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong>RE+Volt Charging &amp; Roadside</strong> &nbsp;•&nbsp; Houston, TX &nbsp;•&nbsp; chargingrevolt@gmail.com
+    </div>
+  </footer>
+
+</body>
+</html>
